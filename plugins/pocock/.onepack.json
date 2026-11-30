@@ -1,7 +1,7 @@
 {
   "upstream": "mattpocock/skills",
   "ref": "main",
-  "sha": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+  "sha": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
   "path": ".",
   "patches": []
 }
