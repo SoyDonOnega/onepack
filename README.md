@@ -7,7 +7,7 @@ Skill packs **per repo**, never global. Part of OneStack. A repo turns on the pa
 | `pocock` | method | Plugin `pocock@onepack` (Matt Pocock's skills) → `/pocock:<skill>` |
 | `pstack` | method | Plugin `pstack@onepack` (Lauren Tan's pstack, Claude Code build) → `/pstack:<skill>` |
 | `speckit` | sdd | `specify init` writes `.specify/` and `/speckit-*` into the repo |
-| `openspec` | sdd | `openspec init` writes `openspec/` and `/opsx:*` into the repo |
+| `openspec` | sdd | `openspec init --scope project` writes `openspec/` and the `openspec-*` skills into the repo, never into `~/.claude` |
 | `rea` | — | MCP server registered at Claude Code **local** scope for this folder only (`~/.claude.json`, never committed); installs Electron globally if missing |
 
 **One pack per group per repo** (`--force` overrides; packs without a group, like `rea`, combine freely): two method packs compete with overlapping model-invoked skills; two SDD frameworks do the same job.

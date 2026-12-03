@@ -152,7 +152,7 @@ cmd_add() {
           ;;
         openspec)
           command -v openspec >/dev/null || npm install -g @fission-ai/openspec@latest
-          openspec init --tools claude
+          openspec init --tools claude --scope project
           ;;
       esac
       ;;
