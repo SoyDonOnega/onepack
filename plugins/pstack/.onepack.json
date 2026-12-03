@@ -1,7 +1,7 @@
 {
   "upstream": "cursor/plugins",
   "ref": "main",
-  "sha": "49bee94fc8ff73daa26479d9e228131f4ade5d49",
+  "sha": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
   "path": "harness/pstack/claude-code",
   "patches": []
 }
