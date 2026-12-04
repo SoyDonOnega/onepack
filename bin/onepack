@@ -9,8 +9,6 @@
 #
 # Plugin packs (pocock, pstack) are enabled with `claude plugin install <id>@onepack
 # --scope project`: the choice lives in .claude/settings.json, so git worktrees inherit it.
-# The same file also gets "<id>@skills-dir": true, which turns the pack on in Claude Code
-# cloud sessions (cloud/setup.sh installs it there as a skills-directory plugin, off by default).
 # CLI packs (speckit, openspec) are written into the repo by their own CLI.
 # MCP packs (rea) are registered at Claude Code's local scope for this folder only
 # (stored in ~/.claude.json under the folder path; never committed).
@@ -23,7 +21,6 @@ HOME_DIR="${ONEPACK_HOME:-$HOME/.onepack}"
 REG="$HOME_DIR/packs.json"
 MARKET="onepack"
 STAMP="$HOME_DIR/.last-update"
-CLOUD="${CLAUDE_CODE_REMOTE:-}" # "true" inside a Claude Code cloud session
 
 die() { echo "onepack: $*" >&2; exit 1; }
 jq_reg() { python3 -c "import json,sys; r=json.load(open('$REG')); $1" "${@:2}"; }
@@ -70,16 +67,16 @@ is_on() { # $1 root, $2 pack
   esac
 }
 
-set_plugin_keys() { # $1 root, $2 pack, $3 on|off: <pack>@onepack (Mac) and <pack>@skills-dir (cloud)
+set_plugin_keys() { # $1 root, $2 pack, $3 on|off: <pack>@onepack; off also drops a legacy <pack>@skills-dir
   python3 - "$1/.claude/settings.json" "$2" "$3" "$MARKET" <<'EOF'
 import json, os, sys
 p, pack, mode, market = sys.argv[1:]
 s = json.load(open(p)) if os.path.exists(p) else {}
 ep = s.setdefault("enabledPlugins", {})
-for k in (f"{pack}@{market}", f"{pack}@skills-dir"):
-    if mode == "on":
-        ep[k] = True
-    else:
+if mode == "on":
+    ep[f"{pack}@{market}"] = True
+else:
+    for k in (f"{pack}@{market}", f"{pack}@skills-dir"):
         ep.pop(k, None)
 if not ep:
     s.pop("enabledPlugins")
@@ -129,15 +126,12 @@ cmd_add() {
   done
   case "$(pack_field "$pack" kind)" in
     plugin)
-      if [ "$CLOUD" != true ]; then
-        ensure_marketplace
-        claude plugin install "$pack@$MARKET" --scope project
-        claude plugin details "$pack@$MARKET" 2>/dev/null | grep -iE "always-on|every turn" || true
-      fi
+      ensure_marketplace
+      claude plugin install "$pack@$MARKET" --scope project
+      claude plugin details "$pack@$MARKET" 2>/dev/null | grep -iE "always-on|every turn" || true
       set_plugin_keys "$root" "$pack" on
       ;;
     mcp)
-      [ "$CLOUD" = true ] && die "$pack is an MCP pack at local scope: Mac only, not in cloud sessions"
       local name; name=$(jq_reg "print(r['packs'][sys.argv[1]]['mcp']['name'])" "$pack")
       local cmd=(); while IFS= read -r a; do cmd+=("$a"); done < <(jq_reg "print('\\n'.join(r['packs'][sys.argv[1]]['mcp']['command']))" "$pack")
       claude mcp add --scope local "$name" -- "${cmd[@]}"
@@ -157,11 +151,7 @@ cmd_add() {
       esac
       ;;
   esac
-  if [ "$CLOUD" = true ]; then
-    echo "onepack: $pack on in $root. It loads in the next cloud session (/reload-plugins is not available in cloud)."
-  else
-    echo "onepack: $pack on in $root. Start a new Claude Code session (or /reload-plugins) to load it."
-  fi
+  echo "onepack: $pack on in $root. Start a new Claude Code session (or /reload-plugins) to load it."
   [ "$(pack_field "$pack" kind)" = plugin ] && echo "Commit .claude/settings.json so worktrees (Orca) inherit it."
   [ "$(pack_field "$pack" kind)" = mcp ] && echo "Local to this folder only (~/.claude.json); not committed, so other clones and worktrees need their own 'onepack add'."
   return 0
@@ -174,7 +164,7 @@ cmd_remove() {
   is_on "$root" "$pack" || { echo "$pack is not on in this repo"; return 0; }
   case "$(pack_field "$pack" kind)" in
     plugin)
-      [ "$CLOUD" = true ] || claude plugin uninstall "$pack@$MARKET" --scope project
+      claude plugin uninstall "$pack@$MARKET" --scope project
       set_plugin_keys "$root" "$pack" off
       ;;
     mcp) claude mcp remove --scope local "$(jq_reg "print(r['packs'][sys.argv[1]]['mcp']['name'])" "$pack")" ;;

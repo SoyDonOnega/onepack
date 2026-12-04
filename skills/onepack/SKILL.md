@@ -50,6 +50,5 @@ Activar: onepack add <pack> [&& onepack add <pack>]
 ## Harness notes
 
 - Plugin packs (pocock, pstack) are Claude Code plugins: `onepack add` writes `.claude/settings.json`; load them with a new session or `/reload-plugins`. Commit that file so worktrees inherit the packs.
-- Claude Code cloud sessions (`CLAUDE_CODE_REMOTE=true`): the environment's setup script (`cloud/setup.sh`) installs the packs as skills-directory plugins, off by default; `onepack add` turns one on with `<pack>@skills-dir` in `.claude/settings.json`, and it loads in the next cloud session (`/reload-plugins` is not available there). `rea` is not available in cloud.
 - CLI packs (speckit, openspec) write their own files into the repo for the harness `onepack` targets (`--integration claude`, `--tools claude`).
 

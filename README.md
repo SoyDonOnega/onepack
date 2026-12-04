@@ -60,37 +60,15 @@ Add an entry to `packs.json` and a guide in `guides/<pack>.md`:
 
 ## Install
 
-### Local (Mac)
-
 Installed by **OneStack** (`onestack/sync-install.sh`): it copies the `/onepack` skill (`skills/onepack/`) with the other skills and runs this repo's `install.sh`, which clones to `~/.onepack`, links `~/.local/bin/onepack` and adds the marketplace with auto-update.
 
 Standalone (CLI and marketplace only, no skill): `gh repo clone SoyDonOnega/onepack /tmp/onepack && bash /tmp/onepack/install.sh`.
-
-### Cloud (Claude Code cloud sessions)
-
-Cloud sessions run on a fresh VM that does not see `~/.claude/` on the Mac and does not install marketplace plugins. A cloud environment's setup script installs everything instead. Once, in claude.ai/code → the environment → **Setup script**, paste:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/SoyDonOnega/onepack/main/cloud/setup.sh | bash
-```
-
-Network access: **Limited** with **Allow package managers** on and `github.com` in the allowed domains. [`cloud/setup.sh`](cloud/setup.sh) installs into the VM:
-
-- the own skills in [`cloud/skills.txt`](cloud/skills.txt) (public repos) and `/onepack` → `~/.claude/skills/`;
-- `~/.onepack` (catalog, registry) and the `onepack` CLI;
-- `pocock` and `pstack` as skills-directory plugins, **off** until a repo turns them on;
-- the `specify` and `openspec` CLIs.
-
-Per repo, nothing changes: `onepack add pocock` writes both `pocock@onepack` (Mac) and `pocock@skills-dir` (cloud) to `.claude/settings.json`; commit it once and the pack is on in both places. A pack turned on from inside a cloud session loads in the next cloud session. `rea` is Mac only.
-
-Updates reach cloud when the environment cache is rebuilt (about every 7 days, or when the setup script or network settings change).
 
 ## Layout
 
 - `packs.json` — registry (groups, packs, upstream sources).
 - `bin/onepack` — the CLI.
 - `skills/onepack/` — the `/onepack` skill (follows the Skill Standard).
-- `cloud/` — setup script and skill list for Claude Code cloud environments.
 - `guides/` — hand-written pack guides; `CATALOG.md` — generated from guides + plugin skill lists.
 - `plugins/` — built plugin packs (generated; never edit); `overlays/` — your changes to packs.
 - `scripts/build.py`, `.github/workflows/build.yml` — daily rebuild; `.claude-plugin/marketplace.json` — generated.
