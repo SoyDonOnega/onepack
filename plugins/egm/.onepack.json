@@ -1,7 +1,7 @@
 {
   "upstream": "google/elephant-goldfish-model",
   "ref": "main",
-  "sha": "41e31c5b748f8cfabd3a4c8030c2a5c6b8dbffaf",
+  "sha": "2ed43dcb6afb4f5e26fa8b1c73f93ca3c1ec4057",
   "path": ".",
   "patches": []
 }

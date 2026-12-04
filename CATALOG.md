@@ -107,7 +107,7 @@ Decide two things separately, then combine:
 
 **Combines with:** OpenSpec or Spec Kit for the spec layer; pstack then executes and verifies each task.
 
-**Skills (59, invoke as `/pstack:<name>`):**
+**Skills (60, invoke as `/pstack:<name>`):**
 
 - `architect` — Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in
 - `arena` — Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it
@@ -128,6 +128,7 @@ Decide two things separately, then combine:
 - `maintain-verification-skill` — Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections
 - `make-bot-ui` —  Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale
 - `no-comments` — Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints
+- `no-prose` — Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation
 - `poteto-help` — Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task
 - `poteto-mode` — poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work
 - `principle-attack-the-premise` — Apply when two or more fixes that share one premise have failed the same gate
